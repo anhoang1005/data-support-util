@@ -1,0 +1,7 @@
+package io.github.anhoang1005.exceptions.validate;
+
+public class ValidationException extends Exception {
+    public ValidationException(String message) {
+        super(message);
+    }
+}
