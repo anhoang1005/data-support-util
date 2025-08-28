@@ -2,17 +2,21 @@ package io.github.anhoang1005.interfaces;
 
 import io.github.anhoang1005.model.DataDetail;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 public interface DataConverter {
-    DataDetail convertNumberTypeFromString(String value);
+    DataDetail detectAndConvertStringToNumber(String value);
 
-    String localDateTimeToString(String value);
+    String localDateTimeToString(LocalDateTime value, String pattern);
 
-    String localDateToString(String value);
+    String localDateToString(LocalDate value, String pattern);
 
-    String localTimeToString(String value);
+    String localTimeToString(LocalTime value, String pattern);
 
-    Long LocalDateTimeToTimestamp(LocalDateTime value);
+    Long LocalDateTimeToTimestamp(LocalDateTime value, String pattern);
+
+    Long detectAndConvertToTimestamp(String value);
 
 }

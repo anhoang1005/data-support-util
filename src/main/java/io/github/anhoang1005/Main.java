@@ -1,8 +1,10 @@
 package io.github.anhoang1005;
 
 import io.github.anhoang1005.interfaces.DataConverter;
+import io.github.anhoang1005.interfaces.DataDetector;
 import io.github.anhoang1005.interfaces.DataNormalizer;
 import io.github.anhoang1005.interfaces.impl.IDataConverter;
+import io.github.anhoang1005.interfaces.impl.IDataDetector;
 import io.github.anhoang1005.interfaces.impl.IDataNormalizer;
 import io.github.anhoang1005.model.DataDetail;
 
@@ -16,10 +18,8 @@ public class Main {
 
         while (true) {
             String input = scanner.nextLine();
-            DataConverter converter = new IDataConverter();
-            DataNormalizer normalizer = new IDataNormalizer();
-            String normalized = normalizer.normalizePhoneNumber(input);
-            System.out.println(normalized);
+            DataDetector dataDetector = new IDataDetector();
+            System.out.println(dataDetector.parseDateTimeToTimestamp(input));
         }
     }
 }

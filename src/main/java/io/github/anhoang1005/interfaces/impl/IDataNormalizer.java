@@ -12,7 +12,7 @@ public class IDataNormalizer implements DataNormalizer {
 
     public String normalizeEmail(String email) {
         if(email == null || email.isEmpty()) {
-            throw new IllegalArgumentException("Email không được để trống");
+            throw new IllegalArgumentException("Value not found!");
         }
 
         String normalized = email.toLowerCase().trim();
@@ -21,7 +21,7 @@ public class IDataNormalizer implements DataNormalizer {
 
         Matcher matcher = Pattern.compile(Constants.EMAIL_PATTERN).matcher(normalized);
         if(!matcher.matches()) {
-            throw new IllegalArgumentException("Email không đúng định dạng: " + email);
+            throw new IllegalArgumentException("Email not found! : " + email);
         }
 
         return normalized;
