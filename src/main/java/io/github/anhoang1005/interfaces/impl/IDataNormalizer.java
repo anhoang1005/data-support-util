@@ -11,42 +11,36 @@ import java.util.regex.Pattern;
 public class IDataNormalizer implements DataNormalizer {
 
     public String normalizeEmail(String email) {
-        if(email == null || email.isEmpty()) {
-            throw new IllegalArgumentException("Value not found!");
+        if (email == null || email.trim().isEmpty()) {
+            throw new IllegalArgumentException("Email không được để trống");
         }
-
-        String normalized = email.toLowerCase().trim();
-
-        normalized = normalized.replaceAll("[^a-z0-9@._%+-]", "");
-
-        Matcher matcher = Pattern.compile(Constants.EMAIL_PATTERN).matcher(normalized);
-        if(!matcher.matches()) {
-            throw new IllegalArgumentException("Email not found! : " + email);
+        String normalized = email.trim().toLowerCase();
+        if (!Pattern.compile(Constants.EMAIL_PATTERN).matcher(normalized).matches()) {
+            throw new IllegalArgumentException("Email không đúng định dạng: " + email);
         }
-
         return normalized;
     }
 
     @Override
-    public String normalizePhoneNumber(String phoneNumber) {
-        return "";
-    }
-
-    public String normalizePhone(String phone) {
-        if(phone == null || phone.isEmpty()){
-            throw new IllegalArgumentException("Phone khong duoc de trong!");
+    public String normalizePhoneNumber(String phone) {
+        if (phone == null || phone.trim().isEmpty()) {
+            throw new IllegalArgumentException("Số điện thoại không được để trống");
         }
-
-        String normalized = phone.trim();
-
-        normalized = normalized.replaceAll("[^0-9]", "");
-
-        Matcher matcher = Pattern.compile(Constants.PHONE_PATTERN).matcher(normalized);
-        if(!matcher.matches()) {
-            throw new IllegalArgumentException("Phone không đúng định dạng: " + phone);
+        String digits = phone.replaceAll("[^0-9+]", "").trim();
+        //Nếu đã có + và match e164 -> giữ
+        if (digits.startsWith("+")){
+            if(!Pattern.compile(Constants.PHONE_PATTERN).matcher(digits).matches()){
+                throw new IllegalArgumentException("Số điện thoại không đúng định dạng: "+ phone);
+            }
+            return digits;
         }
-
-        return normalized;
+        if (digits.startsWith("0")&&digits.length() == 10){
+            return "+84" + digits.substring(1);
+        }
+        if (digits.startsWith("84") && digits.length() == 11){
+            return "+" + digits;
+        }
+        throw new IllegalArgumentException("Số điện thoại không đúng định dạng: "+ phone);
     }
 
     public String normalizeName(String name) {
